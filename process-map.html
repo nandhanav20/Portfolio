@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tendering process map</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#fff;color:#10142b;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;color-scheme:light}
+header{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#1d1633;color:#fff}
+h1{font-size:18px;margin:0 auto 0 8px}a,button{font:inherit;font-weight:600;min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:10px;background:#fff;color:#10142b;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+a{background:#fff}:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+#v{flex:1;min-height:0;overflow:auto;cursor:grab}#v.d{cursor:grabbing}img{display:block;max-width:none;height:auto;user-select:none}
+p{flex:none;margin:0;padding:8px 16px;font-size:14px;background:#f1edff}
+@media(max-width:600px){h1{order:5;width:100%;margin:0}}
+</style><style>/*mode*/[data-mode=dark] body{background:#14101f;color:#f3eefc;color-scheme:dark}[data-mode=dark] p{background:#241b3d}</style><script>/*mode*/window.pfMode={get(){try{const v=localStorage.getItem('pf-mode');if(v)return v}catch(e){}return window.name==='pf-dark'?'dark':'light'},set(m){try{localStorage.setItem('pf-mode',m)}catch(e){}window.name='pf-'+m}};document.documentElement.dataset.mode=pfMode.get()</script></head><body>
+<header><a href="index.html#order-to-delivery">← Back to portfolio</a><h1>Tendering process map</h1><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></header>
+<div id="v" tabindex="0" aria-label="Process map, scroll to move around"><img id="m" src="shots/process-map.png" width="7960" height="4680" draggable="false" alt="Swimlane map of a tendering process across 11 lanes, from customer inquiry through offer, pricing and contract review to signature and order"></div>
+<p>Company details, limits and timings are replaced with neutral labels. Use + and − to zoom, and drag or scroll to move.</p>
+<script>{
+const v=document.getElementById('v'),m=document.getElementById('m'),W=7960,H=4680;let z;
+const fit=()=>Math.min(v.clientWidth/W,v.clientHeight/H);
+const set=n=>{const o=z||n,f=o<=fit()*1.01,x=f?W*.2:(v.scrollLeft+v.clientWidth/2)/o,y=f?H*.36:(v.scrollTop+v.clientHeight/2)/o;z=Math.max(fit(),Math.min(1.5,n));m.style.width=W*z+'px';v.scrollLeft=x*z-v.clientWidth/2;v.scrollTop=y*z-v.clientHeight/2};
+document.getElementById('in').onclick=()=>set(z*1.5);document.getElementById('out').onclick=()=>set(z/1.5);document.getElementById('fit').onclick=()=>set(fit());
+let d;v.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button===0){d=[e.clientX+v.scrollLeft,e.clientY+v.scrollTop];v.setPointerCapture(e.pointerId);v.classList.add('d')}};
+v.onpointermove=e=>{if(d){v.scrollLeft=d[0]-e.clientX;v.scrollTop=d[1]-e.clientY}};v.onpointerup=v.onpointercancel=()=>{d=null;v.classList.remove('d')};
+v.onkeydown=e=>{if(e.key==='+'||e.key==='=')set(z*1.5);if(e.key==='-')set(z/1.5)};
+set(fit());addEventListener('resize',()=>set(Math.max(z,fit())));
+}</script></body></html>
